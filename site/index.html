@@ -112,10 +112,11 @@ const C=[
 ['this-generation','What I\'d say to this generation','Larry Sparks','sparks','Biz_RgMQCa8',5089,5226,'2 min 15 sec',['direction','discouraged'],'2026-06-13'],
 ['assignment','Where you are right now is your assignment','Larry Sparks','sparks','Ci98H64szu0',376,435,'1 min',['direction'],'2026-04-17'],
 ['run-together','Old and young run together','Larry Sparks','sparks','Ci98H64szu0',2205,2307,'1 min 40 sec',['lead','alone'],'2026-04-17'],
-['raise-lions','Older warriors will raise up the young lions','Joseph Z','joseph-z','X8R2PL7hE48',386,449,'1 min',['lead'],'2026-10-03','speaker-joseph-z.jpg']
+['raise-lions','Older warriors will raise up the young lions','Joseph Z','joseph-z','X8R2PL7hE48',386,449,'1 min',['lead'],'2026-10-03','speaker-joseph-z.jpg'],
+['old-lions','Old lions raise the young lions','Joseph Z','joseph-z','DNds-xBw8pc',205,272,'1 min 5 sec',['lead','direction'],'2025-08-03','speaker-joseph-z.jpg']
 ].map(a=>({id:a[0],t:a[1],who:a[2],k:a[3],v:a[4],s:a[5],e:a[6],len:a[7],need:a[8],d:a[9],img:a[4]?`https://i.ytimg.com/vi/${a[4]}/hqdefault.jpg`:'lion.jpg',url:a[11]||`${Y}${a[4]}&t=${a[5]}s`}));
-// Explains the site. Same talk as raise-lions, but starts after the Trump Tower story
-const EX={...C.find(c=>c.id==='raise-lions'),id:'young-lions-coming',t:'The young lions are coming',img:'speaker-joseph-z.jpg',s:411,e:441,len:'30 sec',url:`${Y}X8R2PL7hE48&t=411s`};
+// The anchor: Dick picked this clip to explain the site
+const EX={...C.find(c=>c.id==='old-lions'),img:'speaker-joseph-z.jpg'};
 const N={afraid:["I'm afraid",'For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.','2 Timothy 1:7'],discouraged:["I'm discouraged",'The young lions do lack, and suffer hunger: but they that seek the Lord shall not want any good thing.','Psalm 34:10'],alone:['I feel alone','Fear thou not; for I am with thee: be not dismayed; for I am thy God.','Isaiah 41:10'],direction:['I need direction','The young lions roar after their prey, and seek their meat from God.','Psalm 104:21'],lead:['I want to lead','The righteous are bold as a lion.','Proverbs 28:1']};
 const L=[['Joseph Z','joseph-z','https://josephz.com'],['John Nuzzo','nuzzo','https://lifeatvictory.com'],['Rick Renner','renner','https://renner.org'],['Bob Yandian','yandian','https://www.bobyandian.com'],['Mark Cowart','cowart','https://markcowart.org'],['Brian Gibson','gibson','https://gibsonministries.com'],['John Bevere','bevere','https://johnbevere.com'],['Alan DiDio','didio','https://revivalnation.com'],['Robert Hotchkin','hotchkin','https://roberthotchkin.com'],['Guillermo Maldonado','maldonado','https://guillermomaldonado.org'],['Mike Signorelli','signorelli','https://mikesignorelli.com'],['Todd Coconato','coconato','https://toddcoconato.com'],['Larry Sparks','sparks','https://larrysparksministries.com']];
 const $=i=>document.getElementById(i),LIVE=/(^|\.)lionfarmer\.com$|\.github\.io$|^localhost$/.test(location.hostname);
@@ -147,7 +148,7 @@ const show=v=>{view=v;list()};
 document.querySelector('.need').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(view===b.dataset.n?'start':b.dataset.n)});
 $('all').addEventListener('click',()=>{show('all');$('sort').focus()});$('sort').addEventListener('change',list);
 $('saved').addEventListener('click',()=>{show('saved');$('list').scrollIntoView()});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(!a)return;const c=[...C,EX].find(c=>c.id===a.dataset.play);if(!mem.seen.includes(c.id))put('seen',[...mem.seen,c.id]);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(!a)return;const c=C.find(c=>c.id===a.dataset.play);if(!mem.seen.includes(c.id))put('seen',[...mem.seen,c.id]);
 if(LIVE&&c.v){e.preventDefault();$('fr').innerHTML=`<iframe title="${c.t}" src="https://www.youtube-nocookie.com/embed/${c.v}?start=${c.s}&end=${c.e}&autoplay=1&cc_load_policy=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;$('vid').showModal()}
 setTimeout(list,300)});
 $('vid').addEventListener('close',()=>$('fr').innerHTML='');
